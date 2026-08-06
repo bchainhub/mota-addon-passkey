@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/bchainhub/mota-addon-passkey#readme
+    about: Review installation, configuration, migration, and uninstall instructions before opening an issue.
+

@@ -1,0 +1,106 @@
+name: Bug report
+description: Report a reproducible problem with the MOTA CorePass Passkey addon
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug. Please provide enough detail for us to reproduce it.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I am using a supported MOTA/SvelteKit project and a tagged addon release.
+          required: true
+        - label: I removed secrets, credentials, personal data, and private database information.
+          required: true
+  - type: input
+    id: addon-version
+    attributes:
+      label: Addon version
+      description: The installed tag or commit, for example 0.1.0.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: Affected operation
+      options:
+        - Installation
+        - Login
+        - Registration
+        - Recovery
+        - Database migration
+        - Uninstallation
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: database
+    attributes:
+      label: Database
+      options:
+        - Cloudflare D1
+        - SQLite
+        - PostgreSQL
+        - MySQL
+        - Not applicable
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, Node.js, package manager, browser, and deployment platform where relevant.
+      placeholder: macOS 15, Node.js 22, pnpm 10, Chrome, Cloudflare Workers
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem
+      description: Clearly describe what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Provide the smallest reliable sequence that reproduces the problem.
+      placeholder: |
+        1. Install the addon with ...
+        2. Open ...
+        3. Select ...
+        4. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Paste sanitized logs as code or attach screenshots. Do not include secrets.
+      render: shell
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Relevant configuration
+      description: Include sanitized passkey settings, custom paths, and database type.
+      render: typescript
+

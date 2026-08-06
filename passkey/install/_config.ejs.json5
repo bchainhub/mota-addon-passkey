@@ -1,0 +1,41 @@
+{
+	auth: {
+		enabled: true,
+		strategy: ["passkey"],
+		primaryStrategy: "passkey",
+		passkey: {
+			database: "<%= database %>",
+			route: "<%= authPath %>",
+			paths: {
+				login: "<%= loginPath %>",
+				register: "<%= registerPath %>",
+				recover: "<%= recoverPath %>"
+			},
+			redirect: {
+				login: "<%= successPath %>",
+				register: "<%= successPath %>",
+				logout: "/"
+			},
+			rpName: "<%= rpName %>",
+			<% if (rpId) { %>rpId: "<%= rpId %>",<% } %>
+			authenticatorAttachment: "platform",
+			residentKey: "preferred",
+			userVerification: "preferred",
+			finalize: "<%= finalize %>",
+			requireRegistrationEmail: <%= requireRegistrationEmail %>,
+			requireEmail: <%= requireEmail %>,
+			requireO18y: <%= requireO18y %>,
+			requireO21y: <%= requireO21y %>,
+			requireKyc: <%= requireKyc %>,
+			allowOnlyBackedUp: <%= allowOnlyBackedUp %>,
+			allowNetwork: ["mainnet", "enterprise"],
+			sessionMaxAge: <%= sessionMaxAge %>,
+			timestampWindowMs: <%= timestampWindowMs %>,
+			deleteAccountWithoutPasskeyAfterMs: <%= registrationTimeoutMs %>,
+			restoreChallengeExpiryMs: <%= recoveryTimeoutMs %>,
+			signaturePath: "/webauthn/data",
+			restoreSignaturePath: "/webauthn/restore"
+		}
+	}
+}
+
