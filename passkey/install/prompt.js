@@ -1,9 +1,12 @@
+import { readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+
 const validPath = (value) =>
 	/^\/(?:[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*)?$/.test(String(value))
 		? true
 		: 'Use an absolute local path containing only letters, numbers, hyphens, and underscores.';
 
-export default [
+const questions = [
 	{ type: 'text', name: 'loginPath', message: 'Login page path (begin with /)', initial: '/login', validate: validPath },
 	{ type: 'text', name: 'registerPath', message: 'Registration page path (begin with /)', initial: '/register', validate: validPath },
 	{ type: 'text', name: 'recoverPath', message: 'Recovery page path (begin with /)', initial: '/recover', validate: validPath },
@@ -45,5 +48,23 @@ export default [
 	{ type: 'number', name: 'timestampWindowMs', message: 'Signature timestamp window (ms)', initial: 600000 },
 	{ type: 'number', name: 'registrationTimeoutMs', message: 'Incomplete registration timeout (ms)', initial: 300000 },
 	{ type: 'number', name: 'recoveryTimeoutMs', message: 'Recovery challenge timeout (ms)', initial: 300000 },
-	{ type: 'toggle', name: 'runMigration', message: 'Run the database migration now?', initial: true, active: 'yes', inactive: 'no' }
+	{ type: 'toggle', name: 'runMigration', message: 'Run pending database migrations now?', initial: true, active: 'yes', inactive: 'no' }
 ];
+
+async function nextMigrationName(cwd) {
+	const entries = await readdir(join(cwd, '_migrations')).catch(() => []);
+	const highest = entries.reduce((max, entry) => {
+		const match = /^(\d+)[_-].*\.sql$/.exec(entry);
+		return match ? Math.max(max, Number(match[1])) : max;
+	}, 0);
+	const sequence = String(highest + 1).padStart(4, '0');
+	return `${sequence}_passkey_auth.sql`;
+}
+
+export default async ({ prompts, cwd }) => {
+	const answers = await prompts(questions);
+	return {
+		...answers,
+		migrationName: await nextMigrationName(cwd)
+	};
+};

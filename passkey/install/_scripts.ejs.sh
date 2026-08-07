@@ -23,14 +23,26 @@ case "<%= database %>" in
 esac
 "${INSTALL[@]}" "${PACKAGES[@]}"
 
+node --input-type=module -e "
+	import fs from 'node:fs';
+	const file = '.gitignore';
+	const rule = '/_migrations/';
+	const source = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+	const lines = source.split(/\r?\n/);
+	if (!lines.some(line => /^\\/_migrations(?:\\/|\\*|$)/.test(line.trim()))) {
+		const prefix = source && !source.endsWith('\\n') ? '\\n' : '';
+		fs.appendFileSync(file, prefix + '\\n# Non-publishable migrations\\n' + rule + '\\n');
+	}
+"
+
 if [[ "<%= runMigration %>" == "true" ]]; then
 	case "<%= database %>" in
 		d1)
 			if [[ -z "<%= d1Database %>" ]]; then
-				echo "[passkey] Migration created at _migrations/mota-passkey/0001-passkey-auth.sqlite.sql."
-				echo "[passkey] Apply it with: npx wrangler d1 execute <database> --file _migrations/mota-passkey/0001-passkey-auth.sqlite.sql --remote"
+				echo "[passkey] Migration created at _migrations/<%= migrationName %>."
+				echo "[passkey] Apply it with: npx wrangler d1 execute <database> --file _migrations/<%= migrationName %> --remote"
 			else
-				npx wrangler d1 execute "<%= d1Database %>" --file _migrations/mota-passkey/0001-passkey-auth.sqlite.sql --remote
+				npx wrangler d1 execute "<%= d1Database %>" --file "_migrations/<%= migrationName %>" --remote
 			fi
 			;;
 		*)
@@ -45,4 +57,3 @@ if [[ "<%= runMigration %>" == "true" ]]; then
 fi
 
 echo "[passkey] Installed. Set a 32+ character AUTH_SECRET and configure the selected database in your deployment."
-

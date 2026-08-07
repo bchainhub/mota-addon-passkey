@@ -1,5 +1,5 @@
 ---
-to: _migrations/mota-passkey/0001-passkey-auth.down.sql
+to: _migrations/down/<%= migrationName %>
 ---
 DROP TABLE IF EXISTS "restore_challenge";
 DROP TABLE IF EXISTS "corepass_profile";
@@ -8,4 +8,3 @@ DROP TABLE IF EXISTS "verification";
 DROP TABLE IF EXISTS "account";
 DROP TABLE IF EXISTS "session";
 DROP TABLE IF EXISTS "user";
-
