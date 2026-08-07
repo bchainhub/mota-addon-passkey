@@ -5,10 +5,19 @@ MANIFEST=".mota-addons/passkey.json"
 LOGIN_PATH="/login"
 REGISTER_PATH="/register"
 RECOVER_PATH="/recover"
+MIGRATION_NAME=""
 if [[ -f "$MANIFEST" ]]; then
 	LOGIN_PATH="$(node -e "const m=require('./$MANIFEST'); process.stdout.write(m.loginPath)")"
 	REGISTER_PATH="$(node -e "const m=require('./$MANIFEST'); process.stdout.write(m.registerPath)")"
 	RECOVER_PATH="$(node -e "const m=require('./$MANIFEST'); process.stdout.write(m.recoverPath)")"
+	MIGRATION_NAME="$(node -e "const m=require('./$MANIFEST'); process.stdout.write(m.migrationName || '')")"
+fi
+if [[ -n "$MIGRATION_NAME" ]]; then
+	MIGRATION_FILE="_migrations/$MIGRATION_NAME"
+	ROLLBACK_FILE="_migrations/down/$MIGRATION_NAME"
+else
+	MIGRATION_FILE="_migrations/mota-passkey/0001-passkey-auth.sqlite.sql"
+	ROLLBACK_FILE="_migrations/mota-passkey/0001-passkey-auth.down.sql"
 fi
 
 for route in "$LOGIN_PATH" "$REGISTER_PATH" "$RECOVER_PATH"; do
@@ -28,15 +37,15 @@ if [[ "<%= cleanDatabase %>" == "true" ]]; then
 				echo "[passkey] D1 database name was blank; database cleanup was not run."
 				exit 1
 			fi
-			npx wrangler d1 execute "<%= dbConnector %>" --file _migrations/mota-passkey/0001-passkey-auth.down.sql --remote
+			npx wrangler d1 execute "<%= dbConnector %>" --file "$ROLLBACK_FILE" --remote
 			;;
 		sqlite)
 			if [[ -z "${AUTH_DB_URL:-}" ]]; then echo "AUTH_DB_URL is required for cleanup."; exit 1; fi
-			node --input-type=module -e "import Database from 'better-sqlite3'; import fs from 'node:fs'; const db=new Database(process.env.AUTH_DB_URL.replace(/^file:/,'')); db.exec(fs.readFileSync('_migrations/mota-passkey/0001-passkey-auth.down.sql','utf8')); db.close();"
+			ROLLBACK_FILE="$ROLLBACK_FILE" node --input-type=module -e "import Database from 'better-sqlite3'; import fs from 'node:fs'; const db=new Database(process.env.AUTH_DB_URL.replace(/^file:/,'')); db.exec(fs.readFileSync(process.env.ROLLBACK_FILE,'utf8')); db.close();"
 			;;
 		postgres)
 			if [[ -z "${AUTH_DB_URL:-}" ]]; then echo "AUTH_DB_URL is required for cleanup."; exit 1; fi
-			node --input-type=module -e "import pg from 'pg'; import fs from 'node:fs'; const pool=new pg.Pool({connectionString:process.env.AUTH_DB_URL}); await pool.query(fs.readFileSync('_migrations/mota-passkey/0001-passkey-auth.down.sql','utf8')); await pool.end();"
+			ROLLBACK_FILE="$ROLLBACK_FILE" node --input-type=module -e "import pg from 'pg'; import fs from 'node:fs'; const pool=new pg.Pool({connectionString:process.env.AUTH_DB_URL}); await pool.query(fs.readFileSync(process.env.ROLLBACK_FILE,'utf8')); await pool.end();"
 			;;
 		mysql)
 			if [[ -z "${AUTH_DB_URL:-}" ]]; then echo "AUTH_DB_URL is required for cleanup."; exit 1; fi
@@ -55,6 +64,8 @@ else
 	npm uninstall better-auth @better-auth/passkey better-auth-corepass-passkey qrcode better-sqlite3 @types/better-sqlite3 pg @types/pg mysql2 2>/dev/null || true
 fi
 
-rm -rf _migrations/mota-passkey
+rm -f "$MIGRATION_FILE" "$ROLLBACK_FILE"
+rmdir _migrations/mota-passkey 2>/dev/null || true
+rmdir _migrations/down 2>/dev/null || true
 rmdir _migrations 2>/dev/null || true
 echo "[passkey] Uninstalled."

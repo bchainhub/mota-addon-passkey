@@ -38,8 +38,17 @@ export function getPasskeyConfig(): PasskeyConfig {
 	return auth?.passkey ?? {};
 }
 
-export function safeRedirect(value: string | null | undefined, fallback = '/'): string {
-	if (value && value.startsWith('/') && !value.startsWith('//')) return value;
-	return fallback;
+function isLocalPath(value: string | null | undefined): value is string {
+	if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return false;
+
+	try {
+		return new URL(value, 'https://local.invalid').origin === 'https://local.invalid';
+	} catch {
+		return false;
+	}
 }
 
+export function safeRedirect(value: string | null | undefined, fallback = '/'): string {
+	if (isLocalPath(value)) return value;
+	return isLocalPath(fallback) ? fallback : '/';
+}

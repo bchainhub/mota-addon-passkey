@@ -21,7 +21,7 @@ if (type === 'sqlite') {
 } else if (type === 'mysql') {
 	database = (await loadDriver('mysql2/promise')).createPool(url);
 } else {
-	throw new Error('For D1, apply _migrations/mota-passkey/0001-passkey-auth.sqlite.sql with Wrangler.');
+	throw new Error('For D1, apply the private passkey SQL from _migrations with Wrangler d1 execute.');
 }
 
 export const auth = betterAuth({

@@ -1,5 +1,5 @@
 ---
-to: _migrations/mota-passkey/0001-passkey-auth.sqlite.sql
+to: _migrations/<%= migrationName %>
 ---
 PRAGMA foreign_keys = ON;
 
@@ -43,4 +43,3 @@ CREATE TABLE IF NOT EXISTS "restore_challenge" (
 	"id" TEXT PRIMARY KEY NOT NULL, "userId" TEXT, "status" TEXT NOT NULL,
 	"expiresAt" INTEGER NOT NULL, "createdAt" INTEGER NOT NULL
 );
-

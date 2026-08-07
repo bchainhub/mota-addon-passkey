@@ -61,7 +61,8 @@ The installer uses the target project's package manager and adds:
 
 ```text
 .mota-addons/passkey.json
-_migrations/mota-passkey/
+_migrations/<next-sequence>_passkey_auth.sql
+_migrations/down/<next-sequence>_passkey_auth.sql
 src/lib/modules/auth/passkey/
 src/routes/[[lang]]/<configured-login-path>/+page.svelte
 src/routes/[[lang]]/<configured-register-path>/+page.svelte
@@ -69,7 +70,8 @@ src/routes/[[lang]]/<configured-recover-path>/+page.svelte
 ```
 
 The addon also merges `modules.auth` into `vite.config.ts`. All passkey settings remain
-editable there after installation.
+editable there after installation. Security migrations use MOTA's non-publishable
+`_migrations` convention, and the installer ensures that directory is gitignored.
 
 ## Environment
 
@@ -119,12 +121,14 @@ Do not expose `AUTH_SECRET` or database credentials through public environment v
 
 ## Database migration
 
-For D1, the installer can apply the bundled SQLite-compatible migration using Wrangler.
+For D1, the installer stores the SQLite-compatible security schema in the non-publishable
+`_migrations` directory. The rollback is stored under `_migrations/down`. These files are
+gitignored and intentionally separate from Wrangler's publishable `migrations` stream.
 To apply it later:
 
 ```bash
 npx wrangler d1 execute mota-auth \
-  --file _migrations/mota-passkey/0001-passkey-auth.sqlite.sql \
+  --file _migrations/<sequence>_passkey_auth.sql \
   --remote
 ```
 
