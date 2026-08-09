@@ -15,6 +15,7 @@ export type PasskeyConfig = {
 	residentKey?: 'required' | 'preferred' | 'discouraged';
 	userVerification?: 'required' | 'preferred' | 'discouraged';
 	finalize?: 'immediate' | 'after';
+	requestRegistrationEmail?: boolean;
 	requireRegistrationEmail?: boolean;
 	requireEmail?: boolean;
 	requireAtLeastOneEmail?: boolean;

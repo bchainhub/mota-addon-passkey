@@ -22,6 +22,7 @@
 			residentKey: "preferred",
 			userVerification: "preferred",
 			finalize: "<%= finalize %>",
+			requestRegistrationEmail: <%= requestRegistrationEmail %>,
 			requireRegistrationEmail: <%= requireRegistrationEmail %>,
 			requireEmail: <%= requireEmail %>,
 			requireO18y: <%= requireO18y %>,
@@ -38,4 +39,3 @@
 		}
 	}
 }
-
