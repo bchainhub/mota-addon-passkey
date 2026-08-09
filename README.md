@@ -147,8 +147,9 @@ the Passkey `passkey` model, plus CorePass `corepass_profile` and `restore_chall
 
 ### Login
 
-Opening the configured login page immediately calls `signIn.passkey()` so the browser's
-WebAuthn chooser opens. The button permits retry after cancellation or failure. MOTA navbar
+Opening the configured login page presents an explicit sign-in button. Clicking it calls
+`signIn.passkey()` within a user gesture so the browser's WebAuthn chooser can open reliably.
+The button permits retry after cancellation or failure. MOTA navbar
 items with `action: "signin"` invoke the same flow without visiting the page.
 
 ### Registration
@@ -159,9 +160,9 @@ The registration page:
 2. creates a browser passkey;
 3. waits for signed CorePass enrichment when `finalize` is `after`.
 
-An email field is available and becomes mandatory when
-`requireRegistrationEmail` is enabled. `requireEmail` instead requires the email to come
-from the signed CorePass payload.
+The email field is hidden by default. Set `requestRegistrationEmail: true` to show it as
+optional. It is also shown and becomes mandatory when `requireRegistrationEmail` is enabled.
+`requireEmail` instead requires the email to come from the signed CorePass payload.
 
 ### Recovery
 
@@ -197,6 +198,7 @@ modules: {
       residentKey: 'preferred',
       userVerification: 'preferred',
       finalize: 'after',
+      requestRegistrationEmail: false,
       requireRegistrationEmail: false,
       requireEmail: false,
       requireO18y: false,

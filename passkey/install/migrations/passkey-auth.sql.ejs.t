@@ -41,5 +41,5 @@ CREATE TABLE IF NOT EXISTS "corepass_profile" (
 CREATE INDEX IF NOT EXISTS "corepass_profile_userId_idx" ON "corepass_profile"("userId");
 CREATE TABLE IF NOT EXISTS "restore_challenge" (
 	"id" TEXT PRIMARY KEY NOT NULL, "userId" TEXT, "status" TEXT NOT NULL,
-	"expiresAt" INTEGER NOT NULL, "createdAt" INTEGER NOT NULL
+	"expiresAt" INTEGER NOT NULL
 );

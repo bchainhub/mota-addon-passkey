@@ -38,6 +38,7 @@ const questions = [
 		],
 		initial: 0
 	},
+	{ type: 'toggle', name: 'requestRegistrationEmail', message: 'Show optional email on registration form?', initial: false, active: 'yes', inactive: 'no' },
 	{ type: 'toggle', name: 'requireRegistrationEmail', message: 'Require email on registration form?', initial: false, active: 'yes', inactive: 'no' },
 	{ type: 'toggle', name: 'requireEmail', message: 'Require verified CorePass email?', initial: false, active: 'yes', inactive: 'no' },
 	{ type: 'toggle', name: 'requireO18y', message: 'Require age 18+ assertion?', initial: false, active: 'yes', inactive: 'no' },

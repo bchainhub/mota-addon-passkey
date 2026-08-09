@@ -3,7 +3,10 @@ to: src/routes/[[lang]]<%= registerPath %>/+page.svelte
 ---
 <script lang="ts">
 	import { startRegistrationFlow } from '$modules/auth/passkey/client';
+	import { getPasskeyConfig } from '$modules/auth/passkey/shared';
 
+	const config = getPasskeyConfig();
+	const requestEmail = config.requestRegistrationEmail === true || config.requireRegistrationEmail === true;
 	let email = '';
 	let working = false;
 	let waiting = false;
@@ -33,8 +36,10 @@ to: src/routes/[[lang]]<%= registerPath %>/+page.svelte
 				Passkey created. Complete the request in CorePass; this page will remain available while your profile is enriched.
 			</div>
 		{:else}
-			<label class="mt-8 block text-sm font-medium" for="email">Email (optional unless required by settings)</label>
-			<input id="email" type="email" autocomplete="email" bind:value={email} class="mt-2 w-full rounded-xl border border-slate-300 bg-transparent px-4 py-3 dark:border-slate-600" />
+			{#if requestEmail}
+				<label class="mt-8 block text-sm font-medium" for="email">Email{config.requireRegistrationEmail ? '' : ' (optional)'}</label>
+				<input id="email" type="email" autocomplete="email" required={config.requireRegistrationEmail === true} bind:value={email} class="mt-2 w-full rounded-xl border border-slate-300 bg-transparent px-4 py-3 dark:border-slate-600" />
+			{/if}
 			{#if message}<p class="mt-4 text-red-600" role="alert">{message}</p>{/if}
 			<button class="mt-6 w-full rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-500 disabled:opacity-60" disabled={working} on:click={register}>
 				{working ? 'Opening passkey…' : 'Create account'}
@@ -43,4 +48,3 @@ to: src/routes/[[lang]]<%= registerPath %>/+page.svelte
 		<a class="mt-5 block text-center text-sm text-indigo-600 hover:underline dark:text-indigo-400" href="<%= loginPath %>">Already registered? Sign in</a>
 	</div>
 </section>
-
