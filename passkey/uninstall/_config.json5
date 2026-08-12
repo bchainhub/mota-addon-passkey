@@ -1,8 +1,7 @@
 {
-	$navbarItems: {
+	$authItems: {
 		$remove: [{
-			action: "signout",
-			show: "loggedIn"
+			action: "signout"
 		}]
 	},
 	$remove: {

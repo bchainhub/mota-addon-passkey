@@ -72,8 +72,8 @@ src/routes/[[lang]]/<configured-recover-path>/+page.svelte
 The addon also merges `modules.auth` into `vite.config.ts`. All passkey settings remain
 editable there after installation. Security migrations use MOTA's non-publishable
 `_migrations` convention, and the installer ensures that directory is gitignored.
-It also composes a `common.logout` navbar item that is visible to logged-in users. Existing
-navbar items are preserved.
+It also composes a `common.logout` item into `themeConfig.navbar.authItems`, the logged-in
+user dropdown. Existing navbar and authenticated-menu items are preserved.
 
 ## Environment
 

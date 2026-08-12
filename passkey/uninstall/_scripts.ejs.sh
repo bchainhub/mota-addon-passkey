@@ -31,13 +31,13 @@ rm -f "$MANIFEST"
 rmdir .mota-addons 2>/dev/null || true
 
 if [[ "<%= cleanDatabase %>" == "true" ]]; then
-	case "<%= database %>" in
+	case "<%= typeof database === 'undefined' ? '' : database %>" in
 		d1)
-			if [[ -z "<%= dbConnector %>" ]]; then
+			if [[ -z "<%= typeof dbConnector === 'undefined' ? '' : dbConnector %>" ]]; then
 				echo "[passkey] D1 database name was blank; database cleanup was not run."
 				exit 1
 			fi
-			npx wrangler d1 execute "<%= dbConnector %>" --file "$ROLLBACK_FILE" --remote
+			npx wrangler d1 execute "<%= typeof dbConnector === 'undefined' ? '' : dbConnector %>" --file "$ROLLBACK_FILE" --remote
 			;;
 		sqlite)
 			if [[ -z "${AUTH_DB_URL:-}" ]]; then echo "AUTH_DB_URL is required for cleanup."; exit 1; fi
