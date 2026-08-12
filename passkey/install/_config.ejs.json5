@@ -1,10 +1,9 @@
 {
-	$navbarItems: {
+	$authItems: {
 		$append: [{
 			label: "common.logout",
 			action: "signout",
-			position: "right",
-			show: "loggedIn"
+			icon: "log-out"
 		}]
 	},
 	auth: {
