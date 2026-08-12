@@ -1,4 +1,12 @@
 {
+	$navbarItems: {
+		$append: [{
+			label: "common.logout",
+			action: "signout",
+			position: "right",
+			show: "loggedIn"
+		}]
+	},
 	auth: {
 		enabled: true,
 		strategy: ["passkey"],
