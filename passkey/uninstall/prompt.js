@@ -8,7 +8,7 @@ export default [
 		inactive: 'keep'
 	},
 	{
-		type: prev => prev ? 'select' : null,
+		type: (_, values) => values.cleanDatabase === true || values.cleanDatabase === 'true' ? 'select' : null,
 		name: 'database',
 		message: 'Database containing passkey data',
 		choices: [
@@ -18,6 +18,5 @@ export default [
 			{ title: 'MySQL', value: 'mysql' }
 		]
 	},
-	{ type: (prev, values) => values.cleanDatabase && values.database === 'd1' ? 'text' : null, name: 'dbConnector', message: 'D1 database name', initial: '' }
+	{ type: (_, values) => (values.cleanDatabase === true || values.cleanDatabase === 'true') && values.database === 'd1' ? 'text' : null, name: 'dbConnector', message: 'D1 database name', initial: '' }
 ];
-
